@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine’s Day ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(to bottom,#ff6a88,#ff99ac);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* 🌹❤️ Falling items */
+.fall{
+    position:absolute;
+    animation:fall linear infinite;
+    opacity:0.9;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10vh) rotate(0deg);}
+    100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* 💌 Card */
+.card{
+    width:92%;
+    max-width:360px;
+    background:white;
+    border-radius:25px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    animation:pop 0.8s ease;
+    position:relative;
+    z-index:10;
+}
+
+@keyframes pop{
+    from{transform:scale(0.6);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+.card h1{
+    color:#e91e63;
+    font-size:24px;
+}
+
+.card h2{
+    color:#ff4081;
+    font-size:18px;
+    margin:10px 0;
+}
+
+/* ❤️ FIXED HEART PHOTO (NO CUT) */
+.heart-frame{
+    width:160px;
+    height:150px;
+    margin:15px auto;
+}
+
+.heart-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    clip-path:path(
+        "M80 140
+         C10 100, 0 60, 40 40
+         C60 20, 80 40, 80 40
+         C80 40, 100 20, 120 40
+         C160 60, 150 100, 80 140 Z"
+    );
+    box-shadow:0 10px 25px rgba(0,0,0,0.35);
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{filter:drop-shadow(0 0 6px #ff4d6d);}
+    to{filter:drop-shadow(0 0 15px #ff4d6d);}
+}
+
+/* 🧸 */
+.teddy{
+    font-size:55px;
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+}
+
+/* ❤️ Buttons */
+.buttons{
+    margin-top:20px;
+    position:relative;
+    height:50px;
+}
+
+button{
+    padding:10px 22px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+#yes{
+    background:#e91e63;
+    color:white;
+}
+
+#no{
+    background:#999;
+    color:white;
+    position:absolute;
+}
+
+/* 💖 Message */
+#message{
+    display:none;
+    margin-top:15px;
+    font-size:16px;
+    color:#e91e63;
+}
+
+/* 🎆 Firework hearts */
+.firework{
+    position:absolute;
+    font-size:20px;
+    animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    from{transform:translate(0,0) scale(1);opacity:1;}
+    to{transform:translate(var(--x),var(--y)) scale(0.5);opacity:0;}
+}
+
+/* 🎁 Hidden Surprise */
+#secretBox{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    width:85%;
+    max-width:320px;
+    box-shadow:0 25px 50px rgba(0,0,0,0.4);
+    color:#e91e63;
+    font-size:16px;
+    z-index:999;
+    transition:0.5s ease;
+}
+
+#secretBox.show{
+    transform:translate(-50%,-50%) scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="pal.mp3.mpeg.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <div class="teddy">🧸💞🧸</div>
+
+    <div class="heart-frame">
+        <img src="coupleimg.jpeg.jpeg" alt="Our Love ❤️">
+    </div>
+
+    <h1>Happy Valentine’s Day ❤️</h1>
+    <h2>Will you be my Valentine?</h2>
+
+    <div class="buttons">
+        <button id="yes">Yes 💕</button>
+        <button id="no">No 💔</button>
+    </div>
+
+    <div id="message">
+        🌹 Mara dika, you are my heart, my happiness, my forever and my best friend.  
+        I love you endlessly ❤️
+    </div>
+</div>
+
+<!-- 🎁 Hidden Surprise -->
+<div id="secretBox">
+    💍 Surprise 💖  
+    <br><br>
+    You are not just my gf and Valentine,  
+    you are my forever and my future ❤️  
+    <br><br>
+    🌹 I promise to love you in every second in my life🌹
+</div>
+
+<script>
+/* 🌹❤️ Falling mix */
+for(let i=0;i<40;i++){
+    let el=document.createElement("div");
+    el.className="fall";
+    el.innerHTML=Math.random()>0.5?"🌹":"❤️";
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=(Math.random()*18+14)+"px";
+    el.style.animationDuration=(Math.random()*4+4)+"s";
+    document.body.appendChild(el);
+}
+
+/* ❌ No button escape */
+const noBtn=document.getElementById("no");
+function moveNo(){
+    let x=Math.random()*200-100;
+    let y=Math.random()*120-60;
+    noBtn.style.transform=`translate(${x}px,${y}px)`;
+}
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+
+/* 🎆 Firework hearts */
+function firework(){
+    for(let i=0;i<25;i++){
+        let fw=document.createElement("div");
+        fw.className="firework";
+        fw.innerHTML="❤️";
+        fw.style.left="50%";
+        fw.style.top="50%";
+        fw.style.setProperty("--x",(Math.random()*300-150)+"px");
+        fw.style.setProperty("--y",(Math.random()*300-150)+"px");
+        document.body.appendChild(fw);
+        setTimeout(()=>fw.remove(),1000);
+    }
+}
+
+/* ✅ YES + unlock secret */
+let yesClicked=false;
+document.getElementById("yes").addEventListener("click",()=>{
+    document.getElementById("message").style.display="block";
+    firework();
+    yesClicked=true;
+});
+
+/* 🔐 Secret unlock */
+const heartPhoto=document.querySelector(".heart-frame");
+heartPhoto.addEventListener("dblclick",()=>{
+    if(yesClicked){
+        document.getElementById("secretBox").classList.add("show");
+    }
+});
+
+let pressTimer;
+heartPhoto.addEventListener("touchstart",()=>{
+    pressTimer=setTimeout(()=>{
+        if(yesClicked){
+            document.getElementById("secretBox").classList.add("show");
+        }
+    },800);
+});
+heartPhoto.addEventListener("touchend",()=>{
+    clearTimeout(pressTimer);
+});
+
+/* 🎵 Music autoplay */
+let played=false;
+document.body.addEventListener("click",()=>{
+    if(!played){
+        document.getElementById("bgMusic").play();
+        played=true;
+    }
+});
+</script>
+
+</body>
+</html>
